@@ -21,6 +21,8 @@ AI agent loops: PoliteWaiter, SmartMemory, LoopAlarm, CheckpointManager.
 - `tests/` - pytest suite
 - `examples/` - runnable demos; `make_demo.py` regenerates `assets/demo.svg`
 - `launch/` - Product Hunt copy (content only, not code)
+- `SKILL.md` - task-level API guide for agents; `CLAUDE.md`, `GEMINI.md` and
+  `llms.txt` are thin entry points - change this file or `SKILL.md`, not them
 
 ## Commands
 

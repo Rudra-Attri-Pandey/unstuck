@@ -41,7 +41,7 @@ condenses memory, halts the loop, restores the file.
 python -m pytest tests/ -v
 ```
 
-5 tests: burst, memory, undo. CI runs them on Linux, Windows and macOS.
+5 tests: burst, memory, undo. CI runs them on Linux and Windows.
 
 ## Use in your project
 
@@ -64,10 +64,18 @@ That's it.
 
 ## Built for AI agents too
 
-- `SKILL.md` — capability doc for agent skill loaders
-- `AGENTS.md` — commands, layout and constraints for coding agents
-- `py.typed` — inline type hints for agent codegen and type checkers
-- `pyproject.toml` — standard install, no build surprises
+The repo speaks each agent's native convention, all pointing at one source of truth:
+
+| File | Read by |
+| --- | --- |
+| `AGENTS.md` | Codex/ChatGPT, OpenCode, Antigravity, Cursor, Jules and other agent runners |
+| `CLAUDE.md` | Claude Code (imports `AGENTS.md`) |
+| `GEMINI.md` | Gemini CLI and Antigravity (imports `AGENTS.md`) |
+| `SKILL.md` | Claude / Agent Skills loaders and any agent that needs the API quick reference |
+| `llms.txt` | Chat assistants and browsing agents that look for an `llms.txt` index |
+| `py.typed` | Type checkers and agent codegen |
+
+Each pointer file is a few lines; edit `AGENTS.md` or `SKILL.md` and every agent sees the change.
 
 ## Roadmap
 
