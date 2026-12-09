@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.memory import SmartMemory
+from unstuck import SmartMemory
 
 
 def test_memory_stays_under_budget():

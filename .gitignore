@@ -5,3 +5,6 @@ __pycache__/
 .unstuck_backups/
 .pytest_cache/
 logs/
+build/
+dist/
+*.egg-info/

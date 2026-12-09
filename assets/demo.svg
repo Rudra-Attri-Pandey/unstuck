@@ -16,6 +16,6 @@
 <text x="28" y="290" fill="#e6edf3" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="7.30s" dur="0.3s" fill="freeze"/>loop: halt_exact: same action 3x</text>
 <text x="28" y="317" fill="#e6edf3" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="8.15s" dur="0.3s" fill="freeze"/>undo restored: True</text>
 <text x="28" y="344" fill="#3fb950" font-weight="bold" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="9.00s" dur="0.3s" fill="freeze"/>$ python -m pytest tests/ -q</text>
-<text x="28" y="371" fill="#3fb950" font-weight="bold" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="9.85s" dur="0.3s" fill="freeze"/>5 passed in 1.34s</text>
+<text x="28" y="371" fill="#3fb950" font-weight="bold" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="9.85s" dur="0.3s" fill="freeze"/>5 passed in 0.27s</text>
 <rect x="174" y="358" width="8" height="16" fill="#3fb950"><animate attributeName="opacity" values="1;0;1" dur="1s" begin="10.70s" repeatCount="indefinite"/></rect>
 </svg>

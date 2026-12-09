@@ -1,5 +1,7 @@
 """Fix 4: undo button. Auto-save before every edit, restore in 1 click."""
 
+from __future__ import annotations
+
 import hashlib
 import shutil
 from pathlib import Path
@@ -11,17 +13,20 @@ class CheckpointManager:
     Backups live in <file's folder>/.unstuck_backups/ by default.
     """
 
-    def __init__(self, backup_dir=None):
+    backup_dir: Path | None
+    _memory: dict[str, bytes | None]
+
+    def __init__(self, backup_dir: str | Path | None = None) -> None:
         self.backup_dir = Path(backup_dir) if backup_dir else None
         self._memory = {}  # path -> bytes, for fast restore in tests
 
-    def _backup_path(self, path):
+    def _backup_path(self, path: str | Path) -> Path:
         p = Path(path)
         base = self.backup_dir or (p.parent / ".unstuck_backups")
         digest = hashlib.sha256(str(p.resolve()).encode()).hexdigest()[:10]
         return base / f"{p.name}.{digest}.bak"
 
-    def checkpoint(self, path):
+    def checkpoint(self, path: str | Path) -> str | None:
         """Save current file. Call BEFORE editing."""
         p = Path(path)
         if not p.exists():
@@ -34,7 +39,7 @@ class CheckpointManager:
         shutil.copy2(p, bak)
         return str(bak)
 
-    def restore(self, path):
+    def restore(self, path: str | Path) -> bool:
         """Restore last checkpoint. Returns True if restored."""
         p = Path(path)
         key = str(p)
@@ -54,7 +59,7 @@ class CheckpointManager:
             return True
         return False
 
-    def file_hash(self, path):
+    def file_hash(self, path: str | Path) -> str:
         p = Path(path)
         if not p.exists():
             return "missing"

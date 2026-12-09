@@ -15,8 +15,9 @@ Built for builders. Free and open-source.
 ## 2-min quick-start
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+git clone https://github.com/Rudra-Attri-Pandey/unstuck.git
+cd unstuck
+pip install -e .
 python examples/quickstart.py
 ```
 
@@ -40,18 +41,33 @@ condenses memory, halts the loop, restores the file.
 python -m pytest tests/ -v
 ```
 
-3 tests: burst, memory, undo.
+5 tests: burst, memory, undo. CI runs them on Linux, Windows and macOS.
 
 ## Use in your project
 
 ```python
-from src.waiter import PoliteWaiter
-from src.memory import SmartMemory
-from src.loop_alarm import LoopAlarm
-from src.undo import CheckpointManager
+from unstuck import PoliteWaiter, SmartMemory, LoopAlarm, CheckpointManager
+
+waiter = PoliteWaiter()            # retry 429/5xx politely
+memory = SmartMemory()             # condense old turns
+alarm = LoopAlarm()                # halt repeated actions
+undo = CheckpointManager()         # snapshot before edits
 ```
 
-Copy `src/` into your agent. That's it.
+Copy the `unstuck/` folder into your agent, or install the package:
+
+```bash
+pip install -e .
+```
+
+That's it.
+
+## Built for AI agents too
+
+- `SKILL.md` — capability doc for agent skill loaders
+- `AGENTS.md` — commands, layout and constraints for coding agents
+- `py.typed` — inline type hints for agent codegen and type checkers
+- `pyproject.toml` — standard install, no build surprises
 
 ## Roadmap
 

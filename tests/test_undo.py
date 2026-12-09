@@ -6,8 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.undo import CheckpointManager
-from src.loop_alarm import LoopAlarm
+from unstuck import CheckpointManager, LoopAlarm
 
 
 def test_undo_restores():

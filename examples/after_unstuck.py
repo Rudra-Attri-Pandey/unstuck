@@ -6,10 +6,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.waiter import PoliteWaiter, RateLimitedError
-from src.memory import SmartMemory
-from src.loop_alarm import LoopAlarm
-from src.undo import CheckpointManager
+from unstuck import (
+    CheckpointManager,
+    LoopAlarm,
+    PoliteWaiter,
+    RateLimitedError,
+    SmartMemory,
+)
 
 # Fix 1: polite waiting survives 2x 429 then succeeds.
 calls = {"n": 0}

@@ -5,7 +5,7 @@ Thanks for building with us. Unstuck is for builders, by builders.
 ## Good first issues
 
 - Add an example of your agent getting unstuck
-- Improve the summary line in `src/memory.py`
+- Improve the summary line in `unstuck/memory.py`
 - Add a new test in `tests/`
 
 ## Rules
@@ -18,6 +18,7 @@ Thanks for building with us. Unstuck is for builders, by builders.
 ## How to run
 
 ```bash
+pip install -e ".[dev]"
 python examples/quickstart.py
 python -m pytest tests/ -v
 ```

@@ -20,7 +20,7 @@ modes, then built the fixes as a tiny Python library:
 4. **Undo button** — auto-saves before every edit, restores in one click.
 
 Stdlib only, no API keys to try, 5 tests green on every commit, animated demo
-in the README generated from real runs. Copy `src/` into your own agent.
+in the README generated from real runs. Copy `unstuck/` into your own agent.
 
 Free and open-source (MIT) — built so other builders stop losing runs.
 

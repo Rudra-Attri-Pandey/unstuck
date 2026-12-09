@@ -24,7 +24,10 @@ def main():
     before = run([sys.executable, "examples/before_stuck.py"])
     after = run([sys.executable, "examples/after_unstuck.py"])
     pytest_out = run([sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"])
-    verdict = pytest_out[-1].strip()[:MAX_CHARS] if pytest_out else "5 passed"
+    summary = [
+        l for l in pytest_out if "passed" in l or "failed" in l or " error" in l
+    ]
+    verdict = summary[-1].strip()[:MAX_CHARS] if summary else "5 passed"
 
     rows = [("$ python examples/before_stuck.py", "prompt")]
     rows += [(l, "bad") for l in before]

@@ -5,10 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.waiter import PoliteWaiter
-from src.memory import SmartMemory
-from src.loop_alarm import LoopAlarm
-from src.undo import CheckpointManager
+from unstuck import CheckpointManager, LoopAlarm, PoliteWaiter, SmartMemory
 
 waiter = PoliteWaiter()
 mem = SmartMemory(max_tokens=2000)
