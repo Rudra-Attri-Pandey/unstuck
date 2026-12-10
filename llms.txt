@@ -9,15 +9,15 @@ never `pip install unstuck`.
 
 ## Docs
 
-- [README](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/README.md): what each guard does, install, before/after example
-- [SKILL.md](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/SKILL.md): when to reach for each module, API quick reference, recommended loop order
-- [AGENTS.md](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/AGENTS.md): repo layout, commands, hard constraints for coding agents
-- [CONTRIBUTING.md](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/CONTRIBUTING.md): dev setup, style and PR checklist
-- [Quickstart example](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/examples/quickstart.py): runnable four-line tour
-- [Before/after demo](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/examples/after_unstuck.py): the same agent loop with and without Unstuck
+- [README](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/README.md): what each guard does, install, before/after example
+- [SKILL.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/SKILL.md): when to reach for each module, API quick reference, recommended loop order
+- [AGENTS.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/AGENTS.md): repo layout, commands, hard constraints for coding agents
+- [CONTRIBUTING.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/CONTRIBUTING.md): dev setup, style and PR checklist
+- [Quickstart example](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/examples/quickstart.py): runnable four-line tour
+- [Before/after demo](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/examples/after_unstuck.py): the same agent loop with and without Unstuck
 
 ## Optional
 
-- [CLAUDE.md](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/CLAUDE.md): Claude Code entry point
-- [GEMINI.md](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/GEMINI.md): Gemini CLI and Antigravity entry point
-- [License](https://github.com/Rudra-Attri-Pandey/unstuck/blob/main/LICENSE): MIT
+- [CLAUDE.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/CLAUDE.md): Claude Code entry point
+- [GEMINI.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/GEMINI.md): Gemini CLI and Antigravity entry point
+- [License](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/LICENSE): MIT

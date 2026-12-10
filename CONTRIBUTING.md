@@ -22,3 +22,9 @@ pip install -e ".[dev]"
 python examples/quickstart.py
 python -m pytest tests/ -v
 ```
+
+## Working with an AI agent
+
+Point the agent at `AGENTS.md` for repo rules, or `SKILL.md` for the API guide.
+`CLAUDE.md`, `GEMINI.md` and `llms.txt` are thin entry points for specific tools;
+update the two source files and every agent stays in sync.
