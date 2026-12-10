@@ -30,7 +30,7 @@ sittings.
 | ID | Task | Done when | Size | Status |
 | --- | --- | --- | --- | --- |
 | U-001 | Add ruff config and a lint step to CI | `ruff check .` clean, CI runs it | S | done |
-| U-002 | Add `CHANGELOG.md` (Keep a Changelog) | 0.1.0 entry written, linked from README | S | claimed by Codex at 2026-12-10 14:18 UTC |
+| U-002 | Add `CHANGELOG.md` (Keep a Changelog) | 0.1.0 entry written, linked from README | S | done |
 | U-003 | Add Python 3.14 to the CI matrix | Job green on `ubuntu-latest` | S | open |
 | U-004 | Add README badges (CI, Python, license) | Badges render, links resolve | S | open |
 | U-005 | Add a retry budget to `PoliteWaiter` | `max_total_sleep` stops the run, tests cover it | M | open |

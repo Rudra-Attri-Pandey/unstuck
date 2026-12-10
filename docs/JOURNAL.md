@@ -22,3 +22,9 @@ Worker: Codex
 - Configured Ruff for Python 3.9 and added it to the development dependencies.
 - Added `ruff check .` to the CI matrix alongside tests and examples.
 - Renamed ambiguous loop variables in the demo generator.
+
+## 2026-12-10 - U-002 changelog
+
+Worker: Codex
+
+Documented the four guards under version 0.1.0 in `CHANGELOG.md` and linked the changelog from the README. The entry records the development version ahead of publication.
