@@ -46,3 +46,9 @@ Linked the main-branch CI badge to the test workflow. Added Python compatibility
 Worker: Codex
 
 Added an optional per-call sleep budget to `PoliteWaiter` and regression tests for cumulative waits, exact limits, reuse and invalid budgets.
+
+## 2026-12-10 - U-006
+
+Worker: Codex
+
+Share delay and budget decisions between sync and async calls. Verify async retries, argument forwarding, budget exhaustion, and cancellation.

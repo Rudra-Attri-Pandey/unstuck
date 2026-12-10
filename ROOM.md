@@ -34,7 +34,7 @@ sittings.
 | U-003 | Add Python 3.14 to the CI matrix | Job green on `ubuntu-latest` | S | done |
 | U-004 | Add README badges (CI, Python, license) | Badges render, links resolve | S | done |
 | U-005 | Add a retry budget to `PoliteWaiter` | `max_total_sleep` stops the run, tests cover it | M | done |
-| U-006 | Add async support to `PoliteWaiter` | `await waiter.run_async(fn, ...)` tested | M | claimed by Codex at 2026-12-10 14:51 UTC |
+| U-006 | Add async support to `PoliteWaiter` | `await waiter.run_async(fn, ...)` tested | M | done |
 | U-007 | Write `docs/API.md` from the docstrings | All four guards + errors documented | M | open |
 | U-008 | Add a token-bucket rate limiter example | `examples/` script runs clean | S | open |
 | U-009 | Add an MCP wrapper for the four guards | Server starts, tools callable, README section | L | open |
