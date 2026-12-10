@@ -1,5 +1,8 @@
 # Unstuck
-![tests](https://github.com/Rudra-Attri-Pandey/unstuck/actions/workflows/tests.yml/badge.svg)
+
+[![CI](https://github.com/Rudra-Attri-Pandey/unstuck/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Rudra-Attri-Pandey/unstuck/actions/workflows/tests.yml)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](pyproject.toml)
+[![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Agents that don't quit on you. No sudden stops, no endless loops, no forgetting, no broken files.
 
