@@ -33,7 +33,7 @@ sittings.
 | U-002 | Add `CHANGELOG.md` (Keep a Changelog) | 0.1.0 entry written, linked from README | S | done |
 | U-003 | Add Python 3.14 to the CI matrix | Job green on `ubuntu-latest` | S | done |
 | U-004 | Add README badges (CI, Python, license) | Badges render, links resolve | S | done |
-| U-005 | Add a retry budget to `PoliteWaiter` | `max_total_sleep` stops the run, tests cover it | M | open |
+| U-005 | Add a retry budget to `PoliteWaiter` | `max_total_sleep` stops the run, tests cover it | M | claimed by Codex at 2026-12-10 14:42 UTC |
 | U-006 | Add async support to `PoliteWaiter` | `await waiter.run_async(fn, ...)` tested | M | open |
 | U-007 | Write `docs/API.md` from the docstrings | All four guards + errors documented | M | open |
 | U-008 | Add a token-bucket rate limiter example | `examples/` script runs clean | S | open |
