@@ -36,7 +36,7 @@ sittings.
 | U-005 | Add a retry budget to `PoliteWaiter` | `max_total_sleep` stops the run, tests cover it | M | done |
 | U-006 | Add async support to `PoliteWaiter` | `await waiter.run_async(fn, ...)` tested | M | done |
 | U-007 | Write `docs/API.md` from the docstrings | All four guards + errors documented | M | done |
-| U-008 | Add a token-bucket rate limiter example | `examples/` script runs clean | S | open |
+| U-008 | Add a token-bucket rate limiter example | `examples/` script runs clean | S | claimed by Codex at 2026-12-10 14:56 UTC |
 | U-009 | Add an MCP wrapper for the four guards | Server starts, tools callable, README section | L | open |
 | U-010 | Publish `unstuck-agents` 0.1.0 to PyPI | `pip install unstuck-agents` works | S | blocked: maintainer token |
 | U-011 | Tag `v0.1.0` and write release notes | Tag and GitHub release exist | S | blocked: after U-010 |
