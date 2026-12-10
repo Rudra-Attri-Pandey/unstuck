@@ -4,6 +4,8 @@
 
 ### Added
 
+- Retry async callables with `await waiter.run_async(fn, ...)`.
+
 - Set `PoliteWaiter(max_total_sleep=...)` to limit cumulative retry sleep per call.
 
 ## 0.1.0 (in development)

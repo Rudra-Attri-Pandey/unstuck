@@ -57,6 +57,8 @@ exactly is allowed. If the next wait exceeds the remaining budget, the waiter
 raises the last error before sleeping or retrying. `waiter.sleeps` records the
 waits across calls.
 
+For an async callable use `await waiter.run_async(fetch, arg)`. It shares the sync retry policy and per-call budget. Cancellation propagates to the caller.
+
 ### SmartMemory
 
 ```python

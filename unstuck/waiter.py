@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
 import math
 import random
 import time
-from typing import Any, Callable, TypeVar
+from typing import Any, Awaitable, Callable, TypeVar
 
 T = TypeVar("T")
 
@@ -76,30 +77,50 @@ class PoliteWaiter:
         cap = min(self.max_delay, self.base_delay * (2**attempt))
         return random.uniform(0, cap)
 
+    def _retry_delay(self, error: Exception, attempt: int, total_sleep: float) -> float | None:
+        if isinstance(error, _DO_NOT_RETRY):
+            return None
+        if isinstance(error, RetryableError):
+            if attempt >= self.max_retries:
+                return None
+        elif attempt >= 1:
+            return None
+        hint = getattr(error, "retry_after", None) if isinstance(error, RetryableError) else None
+        delay = self._wait_time(attempt, hint)
+        if self.max_total_sleep is not None and total_sleep + delay > self.max_total_sleep:
+            return None
+        return delay
+
     def run(self, func: Callable[..., T], *args: Any, **kwargs: Any) -> T:
-        """Run func, retrying only transient errors."""
-        last_error: BaseException | None = None
+        """Run a callable with the configured retry policy."""
+        last_error: Exception | None = None
         total_sleep = 0.0
         for attempt in range(self.max_retries + 1):
             try:
                 return func(*args, **kwargs)
-            except _DO_NOT_RETRY:
-                raise
-            except RetryableError as e:
-                last_error = e
-                if attempt >= self.max_retries:
-                    break
-                hint = getattr(e, "retry_after", None)
-                wait = self._wait_time(attempt, hint)
-            except Exception as e:
-                # Unknown error: retry once-ish, then stop. Never loop forever.
-                last_error = e
-                if attempt >= 1:
+            except Exception as error:
+                last_error = error
+                delay = self._retry_delay(error, attempt, total_sleep)
+                if delay is None:
                     raise
-                wait = self._wait_time(attempt)
-            total_sleep += wait
-            if self.max_total_sleep is not None and total_sleep > self.max_total_sleep:
-                break
-            self.sleeps.append(wait)
-            time.sleep(wait)
+            total_sleep += delay
+            self.sleeps.append(delay)
+            time.sleep(delay)
+        raise last_error  # type: ignore[misc]
+
+    async def run_async(self, func: Callable[..., Awaitable[T]], *args: Any, **kwargs: Any) -> T:
+        """Await an async callable and yield to the event loop between retries."""
+        last_error: Exception | None = None
+        total_sleep = 0.0
+        for attempt in range(self.max_retries + 1):
+            try:
+                return await func(*args, **kwargs)
+            except Exception as error:
+                last_error = error
+                delay = self._retry_delay(error, attempt, total_sleep)
+                if delay is None:
+                    raise
+            total_sleep += delay
+            self.sleeps.append(delay)
+            await asyncio.sleep(delay)
         raise last_error  # type: ignore[misc]
