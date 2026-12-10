@@ -32,3 +32,13 @@ jobs:
       - run: python examples/after_unstuck.py
       - run: python -m doctest docs/API.md
       - run: python examples/token_bucket.py
+  mcp-client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e . "mcp>=1.12,<2"
+      - run: python tests/mcp_client_smoke.py

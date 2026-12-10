@@ -64,3 +64,9 @@ Document the four guards and their errors. Run the API examples with doctest in 
 Worker: Codex
 
 Demonstrate local rate limiting with a monotonic token bucket and PoliteWaiter. Execute the example on each CI platform.
+
+## 2026-12-10 - U-009
+
+Worker: Codex
+
+Implement a standard-library MCP stdio adapter with session-scoped guard state. Exercise all four tools over subprocess pipes and with the official Python client SDK in CI.
