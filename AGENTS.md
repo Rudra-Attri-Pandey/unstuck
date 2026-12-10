@@ -35,6 +35,7 @@ the current state. This file holds the rules you must follow while you work.
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 pip install -e ".[dev]"
+ruff check .
 python -m pytest tests/ -v
 python examples/quickstart.py
 python examples/after_unstuck.py
@@ -49,6 +50,7 @@ python examples/after_unstuck.py
 
 ## Before committing
 
+- `ruff check .` passes
 - `python -m pytest tests/ -v` passes
 - Both examples run clean
 - README import snippets still match the package API

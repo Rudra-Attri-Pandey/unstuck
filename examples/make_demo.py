@@ -17,7 +17,7 @@ MAX_CHARS = 76
 def run(cmd):
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     lines = (p.stdout + "\n" + p.stderr).splitlines()
-    return [l.rstrip()[:MAX_CHARS] for l in lines if l.strip()]
+    return [line.rstrip()[:MAX_CHARS] for line in lines if line.strip()]
 
 
 def main():
@@ -25,14 +25,14 @@ def main():
     after = run([sys.executable, "examples/after_unstuck.py"])
     pytest_out = run([sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"])
     summary = [
-        l for l in pytest_out if "passed" in l or "failed" in l or " error" in l
+        line for line in pytest_out if "passed" in line or "failed" in line or " error" in line
     ]
     verdict = summary[-1].strip()[:MAX_CHARS] if summary else "5 passed"
 
     rows = [("$ python examples/before_stuck.py", "prompt")]
-    rows += [(l, "bad") for l in before]
+    rows += [(line, "bad") for line in before]
     rows.append(("$ python examples/after_unstuck.py", "prompt"))
-    rows += [(l, "good") for l in after]
+    rows += [(line, "good") for line in after]
     rows.append(("$ python -m pytest tests/ -q", "prompt"))
     rows.append((verdict, "win"))
 
