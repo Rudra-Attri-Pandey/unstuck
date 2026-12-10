@@ -1,0 +1,40 @@
+name: Verify README badges
+on:
+  push:
+    branches: [verify/u-004-badges]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 854955a20740c215b6b919f983cc88d27ae729c8
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cairosvg pillow
+      - name: Render three badges and check their destinations
+        shell: python
+        run: |
+          from io import BytesIO
+          from pathlib import Path
+          import re
+          from urllib.parse import urljoin
+          from urllib.request import Request, urlopen
+          import cairosvg
+          from PIL import Image
+          base = "https://github.com/Rudra-Attri-Pandey/unstuck/blob/854955a20740c215b6b919f983cc88d27ae729c8/"
+          rows = re.findall(r'^\[!\[([^\]]+)\]\(([^)]+)\)\]\(([^)]+)\)', Path("README.md").read_text(), re.M)
+          assert [r[0] for r in rows] == ["CI", "Python 3.9+", "MIT license"]
+          for label, image_url, dest in rows:
+              with urlopen(Request(image_url, headers={"User-Agent":"Unstuck-badge-check"}), timeout=20) as response:
+                  data = response.read()
+              bitmap = Image.open(BytesIO(cairosvg.svg2png(bytestring=data))).convert("RGB")
+              assert bitmap.width > 10 and bitmap.height > 5 and len(set(bitmap.getdata())) > 2
+              with urlopen(urljoin(base, dest), timeout=20) as response:
+                  assert response.status == 200
+              print(label, bitmap.size, dest)
