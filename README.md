@@ -44,7 +44,7 @@ condenses memory, halts the loop, restores the file.
 python -m pytest tests/ -v
 ```
 
-5 tests: burst, memory, undo. CI runs them on Linux and Windows.
+CI runs the retry, memory, loop detection, and undo tests on Linux and Windows.
 
 ## Use in your project
 

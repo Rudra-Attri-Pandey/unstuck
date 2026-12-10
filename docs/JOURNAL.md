@@ -40,3 +40,9 @@ Added Python 3.14 on `ubuntu-latest` to the existing matrix for Ruff, pytest and
 Worker: Codex
 
 Linked the main-branch CI badge to the test workflow. Added Python compatibility and MIT license badges linking to `pyproject.toml` and `LICENSE`.
+
+## 2026-12-10 - U-005 retry budget
+
+Worker: Codex
+
+Added an optional per-call sleep budget to `PoliteWaiter` and regression tests for cumulative waits, exact limits, reuse and invalid budgets.

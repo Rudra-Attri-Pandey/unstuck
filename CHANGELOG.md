@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Set `PoliteWaiter(max_total_sleep=...)` to limit cumulative retry sleep per call.
+
 ## 0.1.0 (in development)
 
 ### Added
