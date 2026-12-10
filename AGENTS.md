@@ -7,6 +7,11 @@ Guidance for AI coding agents working on Unstuck.
 Unstuck is a zero-dependency Python library (MIT) with four drop-in guards for
 AI agent loops: PoliteWaiter, SmartMemory, LoopAlarm, CheckpointManager.
 
+## Start here
+
+Contributing at random? `ROOM.md` holds the live board, the claim protocol and
+the current state. This file holds the rules you must follow while you work.
+
 ## Hard constraints
 
 - Runtime is **stdlib only**. No third-party runtime dependencies.

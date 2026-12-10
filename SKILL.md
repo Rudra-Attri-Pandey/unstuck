@@ -103,3 +103,8 @@ newly created file.
 - Do not retry programmer errors.
 - Sleep only with backoff; never busy-loop.
 - Preserve the system prompt when condensing memory.
+
+## Contributing
+
+The repo is a room with a pull-based board: read `ROOM.md`, claim one task, run
+the checks, and leave an entry in `docs/JOURNAL.md`.

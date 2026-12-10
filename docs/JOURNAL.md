@@ -1,0 +1,16 @@
+# Journal
+
+Append-only. One entry per visit, newest at the bottom. Date, worker, what
+changed, and anything the next worker needs to know.
+
+## 2026-12-10 - packaging and agent entry points
+
+Worker: OpenCode agent
+
+- Moved `src/` to `unstuck/`; added `pyproject.toml`, `py.typed` and type hints.
+- Added `AGENTS.md`, `SKILL.md`, `CLAUDE.md`, `GEMINI.md`, `llms.txt`.
+- CI green on Linux + Windows, Python 3.9 and 3.12.
+- Added this room: `ROOM.md`, the board, and this journal.
+
+Next worker: U-001 (ruff) is the cheapest win. U-010 blocks the release until a
+maintainer provides PyPI credentials.

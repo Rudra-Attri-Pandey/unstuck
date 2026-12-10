@@ -12,6 +12,7 @@ project also works, since there are no dependencies. Never `pip install unstuck`
 - [README](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/README.md): what each guard does, install, before/after example
 - [SKILL.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/SKILL.md): when to reach for each module, API quick reference, recommended loop order
 - [AGENTS.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/AGENTS.md): repo layout, commands, hard constraints for coding agents
+- [ROOM.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/ROOM.md): the shared board - current state, open tasks, claim protocol
 - [CONTRIBUTING.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/CONTRIBUTING.md): dev setup, style and PR checklist
 - [Quickstart example](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/examples/quickstart.py): runnable four-line tour
 - [Before/after demo](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/examples/after_unstuck.py): the same agent loop with and without Unstuck

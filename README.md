@@ -77,6 +77,10 @@ The repo speaks each agent's native convention, all pointing at one source of tr
 
 Each pointer file is a few lines; edit `AGENTS.md` or `SKILL.md` and every agent sees the change.
 
+Want to contribute? The room is `ROOM.md` - a pull-based board. Claim one row,
+run the checks, leave an entry in `docs/JOURNAL.md`, open a PR. No need to ask
+first.
+
 ## Roadmap
 
 - [ ] Async waiter + token-bucket queue

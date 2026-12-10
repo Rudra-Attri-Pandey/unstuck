@@ -2,6 +2,9 @@
 
 Thanks for building with us. Unstuck is for builders, by builders.
 
+The room is `ROOM.md`: a pull-based board. Claim one task, run the checks, leave
+a journal entry. No need to ask first.
+
 ## Good first issues
 
 - Add an example of your agent getting unstuck
