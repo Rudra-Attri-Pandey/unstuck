@@ -20,7 +20,10 @@ def test_async_retry_yields_and_forwards_arguments(monkeypatch):
 @pytest.mark.parametrize("error", [RateLimitedError(retry_after=1), ValueError("invalid"), asyncio.CancelledError()])
 def test_async_stop_preserves_error(error):
     call = AsyncMock(side_effect=error)
-    with pytest.raises(type(error)) as caught:
-        asyncio.run(PoliteWaiter(max_total_sleep=0).run_async(call))
-    assert caught.value is error
+    async def check():
+        with pytest.raises(type(error)) as caught:
+            await PoliteWaiter(max_total_sleep=0).run_async(call)
+        assert caught.value is error
+
+    asyncio.run(check())
     call.assert_awaited_once()
