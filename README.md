@@ -94,3 +94,5 @@ See the [changelog](CHANGELOG.md) for version history.
 - [ ] More examples from the community
 
 See the [Python API reference](docs/API.md) for guard settings, exceptions and examples.
+
+Run `python examples/token_bucket.py` to see a two-token burst followed by paced jobs using `PoliteWaiter`.
