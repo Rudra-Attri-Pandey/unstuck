@@ -2,10 +2,10 @@
 
 > Unstuck is a zero-dependency Python library (MIT) that keeps AI agent loops alive: retries HTTP 429/5xx with backoff, condenses conversation memory before the context window overflows, halts repeated or zero-progress actions, and checkpoints files so a bad edit can be undone. Stdlib only, no API keys, Python 3.9+.
 
-Install with `pip install unstuck-agents` and import `unstuck`. Copying the
-`unstuck/` folder into a project also works, since there are no dependencies.
-The PyPI name is `unstuck-agents` because `unstuck` is an unrelated project -
-never `pip install unstuck`.
+Install from a clone with `pip install -e .`; the PyPI release will be
+`unstuck-agents` (import name `unstuck`). Copying the `unstuck/` folder into a
+project also works, since there are no dependencies. Never `pip install unstuck`
+- that is an unrelated project.
 
 ## Docs
 
