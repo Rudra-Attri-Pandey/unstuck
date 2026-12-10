@@ -51,7 +51,11 @@ result = waiter.run(api_call, arg1, arg2)
 Retries `RetryableError` and unknown errors (once). Honors
 `RateLimitedError.retry_after`, otherwise exponential backoff with jitter.
 Never retries `ValueError`, `TypeError`, `KeyError`, `AttributeError`.
-`waiter.sleeps` records the waits for logging.
+Pass `max_total_sleep` in seconds to cap the sum of requested sleeps for each
+`run` call. The default `None` leaves sleep time unlimited. A wait that fits
+exactly is allowed. If the next wait exceeds the remaining budget, the waiter
+raises the last error before sleeping or retrying. `waiter.sleeps` records the
+waits across calls.
 
 ### SmartMemory
 
