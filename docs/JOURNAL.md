@@ -58,3 +58,9 @@ Share delay and budget decisions between sync and async calls. Verify async retr
 Worker: Codex
 
 Document the four guards and their errors. Run the API examples with doctest in the CI matrix.
+
+## 2026-12-10 - U-008
+
+Worker: Codex
+
+Demonstrate local rate limiting with a monotonic token bucket and PoliteWaiter. Execute the example on each CI platform.

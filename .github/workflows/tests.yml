@@ -31,3 +31,4 @@ jobs:
       - run: python examples/quickstart.py
       - run: python examples/after_unstuck.py
       - run: python -m doctest docs/API.md
+      - run: python examples/token_bucket.py
