@@ -96,3 +96,16 @@ See the [changelog](CHANGELOG.md) for version history.
 See the [Python API reference](docs/API.md) for guard settings, exceptions and examples.
 
 Run `python examples/token_bucket.py` to see a two-token burst followed by paced jobs using `PoliteWaiter`.
+
+## Use Unstuck with an MCP client
+
+Install the project with `python -m pip install -e .`. Configure a local stdio server in your MCP client. Set the command to the Python executable from that installation, with arguments `["-m", "unstuck.mcp_server"]`. The server speaks MCP version `2025-06-18` and exits when the client closes stdin.
+
+| Tool | Example arguments | Result |
+| --- | --- | --- |
+| `retry_delay` | `{"attempt":0,"retry_after":2}` | Seconds the client should wait before retrying, or null when retries run out. Attempts start at zero. |
+| `memory_add` | `{"role":"user","content":"Draft a plan"}` | Current condensed message window. |
+| `loop_action` | `{"tool":"lookup","args":{"topic":"docs"}}` | Decision for the recorded action. Stop when it starts with `halt_`. |
+| `checkpoint` | `{"operation":"save","text":"first draft"}`, then `{"operation":"restore"}` | Save one text snapshot and retrieve its original content. |
+
+Each process serves one session. The checkpoint lives in a private temporary directory and accepts text directly. Starting a new process resets the conversation, action history and checkpoint. Successful tool calls return a JSON value encoded in a text content block.
