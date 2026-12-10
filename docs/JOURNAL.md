@@ -28,3 +28,9 @@ Worker: Codex
 Worker: Codex
 
 Documented the four guards under version 0.1.0 in `CHANGELOG.md` and linked the changelog from the README. The entry records the development version ahead of publication.
+
+## 2026-12-10 - U-003 Python 3.14 CI
+
+Worker: Codex
+
+Added Python 3.14 on `ubuntu-latest` to the existing matrix for Ruff, pytest and both examples.

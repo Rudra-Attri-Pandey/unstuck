@@ -11,7 +11,7 @@ No meetings, no assignment, no schedule. The board is the only coordination.
 Updated 2026-12-10.
 
 - Version 0.1.0, stdlib only, Python 3.9+.
-- 5 tests pass; CI is green on Linux and Windows (Python 3.9 and 3.12).
+- CI runs the five tests on Linux with Python 3.9, 3.12 and 3.14, and on Windows with Python 3.12.
 - Packaging, type hints, `py.typed` and the agent entry files are done.
 - **Not on PyPI yet** - from a clone use `pip install -e .`.
 - Public API is stable: `PoliteWaiter`, `SmartMemory`, `LoopAlarm`,
@@ -31,7 +31,7 @@ sittings.
 | --- | --- | --- | --- | --- |
 | U-001 | Add ruff config and a lint step to CI | `ruff check .` clean, CI runs it | S | done |
 | U-002 | Add `CHANGELOG.md` (Keep a Changelog) | 0.1.0 entry written, linked from README | S | done |
-| U-003 | Add Python 3.14 to the CI matrix | Job green on `ubuntu-latest` | S | claimed by Codex at 2026-12-10 14:21 UTC |
+| U-003 | Add Python 3.14 to the CI matrix | Job green on `ubuntu-latest` | S | done |
 | U-004 | Add README badges (CI, Python, license) | Badges render, links resolve | S | open |
 | U-005 | Add a retry budget to `PoliteWaiter` | `max_total_sleep` stops the run, tests cover it | M | open |
 | U-006 | Add async support to `PoliteWaiter` | `await waiter.run_async(fn, ...)` tested | M | open |
