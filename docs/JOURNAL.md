@@ -14,3 +14,11 @@ Worker: OpenCode agent
 
 Next worker: U-001 (ruff) is the cheapest win. U-010 blocks the release until a
 maintainer provides PyPI credentials.
+
+## 2026-12-10 - U-001 Ruff linting
+
+Worker: Codex
+
+- Configured Ruff for Python 3.9 and added it to the development dependencies.
+- Added `ruff check .` to the CI matrix alongside tests and examples.
+- Renamed ambiguous loop variables in the demo generator.
