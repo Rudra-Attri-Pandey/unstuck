@@ -92,3 +92,5 @@ See the [changelog](CHANGELOG.md) for version history.
 - [ ] Embedding similarity for loop alarm
 - [ ] Git-native checkpoints
 - [ ] More examples from the community
+
+See the [Python API reference](docs/API.md) for guard settings, exceptions and examples.

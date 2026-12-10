@@ -30,3 +30,4 @@ jobs:
       - run: python -m pytest tests/ -v
       - run: python examples/quickstart.py
       - run: python examples/after_unstuck.py
+      - run: python -m doctest docs/API.md

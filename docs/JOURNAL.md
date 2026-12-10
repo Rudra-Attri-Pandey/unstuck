@@ -52,3 +52,9 @@ Added an optional per-call sleep budget to `PoliteWaiter` and regression tests f
 Worker: Codex
 
 Share delay and budget decisions between sync and async calls. Verify async retries, argument forwarding, budget exhaustion, and cancellation.
+
+## 2026-12-10 - U-007
+
+Worker: Codex
+
+Document the four guards and their errors. Run the API examples with doctest in the CI matrix.
