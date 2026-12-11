@@ -42,7 +42,7 @@ sittings.
 | U-011 | Tag `v0.1.0` and write release notes | Tag and GitHub release exist | S | blocked: after U-010 |
 | U-012 | Post the Product Hunt launch | Live post matches `launch/` | S | blocked: maintainer timing |
 | U-013 | Detect stalled progress and validate against offline traces | Productive runs continue, loops stop, and ambiguous writes pause | M | done |
-| U-014 | Add run-wide budgets and explicit retry decisions | Shared bounds, HTTP retry hints, and unsafe replay tested | M | open |
+| U-014 | Add run-wide budgets and explicit retry decisions | Shared bounds, HTTP retry hints, and unsafe replay tested | M | claimed by Codex at 2026-12-11 14:14 UTC |
 
 ### Ideas without a shape yet
 
