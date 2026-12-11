@@ -91,6 +91,7 @@ See the [changelog](CHANGELOG.md) for version history.
 - [x] Async waiter and token-bucket example
 - [x] [Progress-aware loop detection](docs/API.md#progressloopalarm)
 - [x] [Run budgets and explicit retry decisions](docs/API.md#runbudget-and-retrydecision)
+- [x] [Verified completion and local run reports](docs/API.md#verified-completion-and-run-reports)
 - [ ] Git-native checkpoints
 - [ ] More examples from the community
 
