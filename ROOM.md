@@ -43,6 +43,7 @@ sittings.
 | U-012 | Post the Product Hunt launch | Live post matches `launch/` | S | blocked: maintainer timing |
 | U-013 | Detect stalled progress and validate against offline traces | Productive runs continue, loops stop, and ambiguous writes pause | M | done |
 | U-014 | Add run-wide budgets and explicit retry decisions | Shared bounds, HTTP retry hints, and unsafe replay tested | M | done |
+| U-015 | Verify completion and produce local run reports | Checks gate completion and reports show a resume point and remaining budget | M | open |
 
 ### Ideas without a shape yet
 
