@@ -93,6 +93,7 @@ See the [changelog](CHANGELOG.md) for version history.
 - [x] [Run budgets and explicit retry decisions](docs/API.md#runbudget-and-retrydecision)
 - [x] [Verified completion and local run reports](docs/API.md#verified-completion-and-run-reports)
 - [x] [Pinned task context](docs/API.md#pinned-task-context)
+- [x] [Conflict-aware checkpoints](docs/API.md#checked-restore)
 - [ ] Git-native checkpoints
 - [ ] More examples from the community
 

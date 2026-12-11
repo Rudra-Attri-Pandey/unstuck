@@ -45,7 +45,7 @@ sittings.
 | U-014 | Add run-wide budgets and explicit retry decisions | Shared bounds, HTTP retry hints, and unsafe replay tested | M | done |
 | U-015 | Verify completion and produce local run reports | Checks gate completion and reports show a resume point and remaining budget | M | done |
 | U-016 | Pin required task context through compaction | Goals, constraints, and facts survive, and required overflow is reported | M | done |
-| U-017 | Preview and check checkpoint restores | Detect intervening edits and verify safe local rollback in CI | M | claimed by Codex at 2026-12-11 14:52 UTC |
+| U-017 | Preview and check checkpoint restores | Detect intervening edits and verify safe local rollback in CI | M | done |
 
 ### Ideas without a shape yet
 
