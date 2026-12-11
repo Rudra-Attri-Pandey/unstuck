@@ -94,3 +94,9 @@ Added caller-defined completion checks and local JSON run reports. Tests cover f
 Worker: Codex
 
 Added keyed pins for goals, constraints, and verified facts. Required context is preserved during history compaction, and overflow reports estimated usage without changing the previous pins or system prompt.
+
+## 2026-12-11 - U-017
+
+Worker: Codex
+
+Added checked previews and rollback for local checkpoints. Covered intervening edits, process restart for durable snapshots, and cleanup after interrupted replacement.

@@ -169,6 +169,42 @@ recovery, and deadlines. Existing `LoopAlarm` behavior remains available.
 
 ```
 
+### Checked restore
+
+Capture the hash returned by `file_hash(path)` immediately after the
+agent's own write, or use `"missing"` if its write removed the file. Pass
+that same expected state to `preview_restore(path, expected_hash=...)`
+and `restore_checked(path, expected_hash=...)`. Preview never writes and
+returns `ready`, `conflict`, `no_checkpoint`, or `unsupported_target`.
+Checked restore returns `restored` on success and the refusal status
+otherwise. Results include current and checkpoint hashes when available.
+
+Checked restore supports regular files and absent paths. For file content
+it stages the bytes in the destination directory, rechecks the target and
+replaces it. Coordinate writers if they can edit between that final check
+and the replacement. Existing-file snapshots can be restored after a
+process restart. Absent-file snapshots are scoped to the manager that
+recorded them. Recording absence removes any older disk backup.
+
+```pycon
+>>> from pathlib import Path
+>>> from tempfile import TemporaryDirectory
+>>> from unstuck import CheckpointManager
+>>> with TemporaryDirectory() as directory:
+...     path = Path(directory) / "draft.txt"
+...     _ = path.write_bytes(b"original")
+...     guard = CheckpointManager()
+...     _ = guard.checkpoint(path)
+...     _ = path.write_bytes(b"agent edit")
+...     expected = guard.file_hash(path)
+...     _ = path.write_bytes(b"reviewer edit")
+...     result = guard.restore_checked(path, expected_hash=expected)
+...     current = path.read_bytes()
+>>> result.status, current
+('conflict', b'reviewer edit')
+
+```
+
 ## Verified completion and run reports
 
 Create a `RunTracker(budget=None)` per run. Use `verify_step(name, check)`

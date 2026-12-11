@@ -104,6 +104,10 @@ undo.file_hash("app/main.py")              # 16-char sha256 prefix, or "missing"
 `checkpoint()` on a nonexistent path records "absent", so `restore()` deletes a
 newly created file.
 
+For a conflict-aware rollback, retain the file hash after the agent's
+own write. Use `preview_restore` and `restore_checked` with that
+`expected_hash` to detect intervening edits.
+
 ### RunTracker
 
 Use `RunTracker(budget)` to record a verified resume point via

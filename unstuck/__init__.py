@@ -6,7 +6,7 @@ from .run_report import CheckResult, RunReport, RunTracker
 from .memory import Message, RequiredContextOverflow, SmartMemory
 from .loop_alarm import LoopAlarm
 from .progress_loop import LoopDecision, ProgressLoopAlarm
-from .undo import CheckpointManager
+from .undo import CheckpointManager, RestorePreview
 
 __all__ = [
     "PoliteWaiter",
@@ -27,5 +27,6 @@ __all__ = [
     "ProgressLoopAlarm",
     "LoopDecision",
     "CheckpointManager",
+    "RestorePreview",
 ]
 __version__ = "0.1.0"
