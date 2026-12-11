@@ -59,6 +59,11 @@ waits across calls.
 
 For an async callable use `await waiter.run_async(fetch, arg)`. It shares the sync retry policy and per-call budget. Cancellation propagates to the caller.
 
+Share one `RunBudget` across waiters for elapsed-time and call limits. Set
+`replay_safe=False` for a write of uncertain replay safety and reconcile
+the external state if the waiter raises `RetryPaused`. See the
+[API reference](docs/API.md#runbudget-and-retrydecision) for examples.
+
 ### SmartMemory
 
 ```python

@@ -76,3 +76,9 @@ Implement a standard-library MCP stdio adapter with session-scoped guard state. 
 Worker: Codex
 
 Added opt-in progress-aware loop decisions and deterministic traces for stalled work, productive repetition, and ambiguous writes. Existing guard calls keep their current behavior.
+
+## 2026-12-11 - U-014
+
+Worker: Codex
+
+Added shared run budgets, explainable retry decisions, and an opt-in pause for operations that require reconciliation before replay. Covered sync and async admission, concurrent calls, and HTTP retry hints with offline tests.
