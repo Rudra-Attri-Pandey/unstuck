@@ -41,6 +41,7 @@ sittings.
 | U-010 | Publish `unstuck-agents` 0.1.0 to PyPI | `pip install unstuck-agents` works | S | blocked: maintainer token |
 | U-011 | Tag `v0.1.0` and write release notes | Tag and GitHub release exist | S | blocked: after U-010 |
 | U-012 | Post the Product Hunt launch | Live post matches `launch/` | S | blocked: maintainer timing |
+| U-013 | Detect stalled progress and validate against offline traces | Productive runs continue, loops stop, and ambiguous writes pause | M | open |
 
 ### Ideas without a shape yet
 
