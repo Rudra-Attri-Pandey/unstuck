@@ -71,6 +71,35 @@ call slots. Use `run` or `run_async` to execute with this policy.
 
 ```
 
+
+### Pinned task context
+
+Use `pin(kind, key, content)` to keep a goal, constraint, or verified fact
+intact while history is condensed. The supported kinds are `"goal"`,
+`"constraint"`, and `"fact"`. Reusing a kind and key replaces that pin.
+`unpin(kind, key)` returns whether an entry was removed.
+
+The system prompt and pins consume the estimated input budget before
+ordinary history. Pins appear as labeled user messages after the system
+prompt. When a pin is active, older history may be dropped and a single
+oversized turn may be shortened or omitted to fit. If required context
+alone exceeds the budget, `RequiredContextOverflow` exposes
+`required_tokens` and `budget`. Failed pin or system updates preserve the
+previous context. The estimates still use the library's character-based
+heuristic, so allow for your model's actual message overhead.
+
+```pycon
+>>> from unstuck import SmartMemory
+>>> memory = SmartMemory(max_tokens=60, output_reserve=0)
+>>> memory.pin("constraint", "format", "Answer in JSON.")
+>>> memory.add("assistant", "Draft notes. " * 1000)
+>>> memory.window()[0]["content"]
+'Pinned constraint (format): Answer in JSON.'
+>>> memory.total_tokens() <= memory.budget()
+True
+
+```
+
 ## LoopAlarm
 
 `LoopAlarm(max_exact_repeats=3, similarity_threshold=0.9, max_zero_progress=3)` tracks actions and progress. Call `record_action(tool, args=None, text="")` before the action and `record_progress(changed)` after measuring its effect. Each returns `"ok"` or a string starting with `halt_exact:`, `halt_similar:`, or `halt_noprogress:`. The caller decides how to stop. `reset()` clears all three histories.

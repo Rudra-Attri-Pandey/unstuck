@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TypedDict
+from typing import Literal, TypedDict
 
 TRIM_MARKER = "...[trimmed]"
 
@@ -17,6 +17,22 @@ class Message(TypedDict):
 def _estimate_tokens(text: str) -> int:
     # Simple rule: ~4 chars per token. Good enough without tiktoken.
     return max(1, len(text) // 4)
+
+
+PinKind = Literal["goal", "constraint", "fact"]
+
+
+class RequiredContextOverflow(ValueError):
+    """Report that required context alone exceeds the estimated budget."""
+
+    def __init__(self, required_tokens: int, budget: int) -> None:
+        super().__init__(f"Required context needs {required_tokens} estimated tokens, budget is {budget}")
+        self.required_tokens = required_tokens
+        self.budget = budget
+
+
+def _pin_message(kind: PinKind, key: str, content: str) -> Message:
+    return {"role": "user", "content": f"Pinned {kind} ({key}): {content}"}
 
 
 class SmartMemory:
@@ -45,19 +61,47 @@ class SmartMemory:
         self.system = ""
         self.messages = []  # list of {"role": str, "content": str}
         self.summaries_made = 0
+        self._pins: dict[tuple[PinKind, str], Message] = {}
 
     def set_system(self, text: str | None) -> None:
-        self.system = text or ""
+        system = text or ""
+        if self._pins:
+            self._check_required(system, self._pins)
+        self.system = system
+        if self._pins:
+            self._condense_if_needed()
+
+    def pin(self, kind: PinKind, key: str, content: str) -> None:
+        """Insert or replace required task context under a stable key."""
+        if kind not in ("goal", "constraint", "fact"):
+            raise ValueError("Unknown pin kind")
+        pins = self._pins.copy()
+        pins[kind, key] = _pin_message(kind, key, content)
+        self._check_required(self.system, pins)
+        self._pins = pins
+        self._condense_if_needed()
+
+    def unpin(self, kind: PinKind, key: str) -> bool:
+        """Remove a pin and report whether it existed."""
+        return self._pins.pop((kind, key), None) is not None
+
+    def _check_required(self, system: str, pins: dict[tuple[PinKind, str], Message]) -> None:
+        required = _estimate_tokens(system) + sum(
+            _estimate_tokens(message["content"]) + 4 for message in pins.values()
+        )
+        if required > self.budget():
+            raise RequiredContextOverflow(required, self.budget())
 
     def add(self, role: str, content: str) -> None:
+        if self._pins:
+            self._check_required(self.system, self._pins)
         self.messages.append({"role": role, "content": content})
         self._condense_if_needed()
 
     def total_tokens(self) -> int:
         total = _estimate_tokens(self.system)
-        for m in self.messages:
-            total += _estimate_tokens(m["content"]) + 4
-        return total
+        total += sum(_estimate_tokens(m["content"]) + 4 for m in self._pins.values())
+        return total + sum(_estimate_tokens(m["content"]) + 4 for m in self.messages)
 
     def budget(self) -> int:
         return self.max_tokens - self.output_reserve
@@ -89,10 +133,32 @@ class SmartMemory:
             else:
                 break
 
+        if self._pins and self.total_tokens() > limit:
+            self._fit_history(limit)
+
+    def _fit_history(self, limit: int) -> None:
+        while len(self.messages) > 1 and self.total_tokens() > limit:
+            self.messages.pop(0)
+        if not self.messages or self.total_tokens() <= limit:
+            return
+        message = self.messages[0]
+        allowance = limit - (self.total_tokens() - _estimate_tokens(message["content"]))
+        max_chars = 4 * allowance + 3
+        if allowance < 1 or max_chars < len(TRIM_MARKER):
+            self.messages.clear()
+        else:
+            prefix = message["content"][:max_chars - len(TRIM_MARKER)]
+            self.messages[0] = {"role": message["role"], "content": prefix + TRIM_MARKER}
+
     def window(self) -> list[Message]:
         """Return prompt window: system first, then messages."""
+        if self._pins:
+            self._check_required(self.system, self._pins)
+            if self.total_tokens() > self.budget():
+                self._condense_if_needed()
         out: list[Message] = []
         if self.system:
             out.append({"role": "system", "content": self.system})
+        out.extend(message.copy() for message in self._pins.values())
         out.extend(self.messages)
         return out

@@ -88,3 +88,9 @@ Added shared run budgets, explainable retry decisions, and an opt-in pause for o
 Worker: Codex
 
 Added caller-defined completion checks and local JSON run reports. Tests cover failed checks, interruption, the last verified step, and budget snapshots.
+
+## 2026-12-11 - U-016
+
+Worker: Codex
+
+Added keyed pins for goals, constraints, and verified facts. Required context is preserved during history compaction, and overflow reports estimated usage without changing the previous pins or system prompt.
