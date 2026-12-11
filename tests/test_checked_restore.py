@@ -1,5 +1,7 @@
 """Exercise checked restore and recovery from disk."""
 
+from tempfile import NamedTemporaryFile
+
 import pytest
 
 from unstuck import CheckpointManager
@@ -73,3 +75,23 @@ def test_failed_replace_leaves_original_and_cleans_staging(tmp_path, monkeypatch
 def test_checked_restore_refuses_directory(tmp_path):
     undo = CheckpointManager()
     assert undo.restore_checked(tmp_path, expected_hash="missing").status == "unsupported_target"
+
+
+def test_checked_restore_rechecks_after_staging(tmp_path, monkeypatch):
+    target = tmp_path / "draft.txt"
+    target.write_bytes(b"before")
+    undo = CheckpointManager()
+    undo.checkpoint(target)
+    target.write_bytes(b"agent")
+    expected = undo.file_hash(target)
+
+    def stage(*args, **kwargs):
+        target.write_bytes(b"reviewer")
+        return NamedTemporaryFile(*args, **kwargs)
+
+    monkeypatch.setattr("unstuck.undo.NamedTemporaryFile", stage)
+    before = set(tmp_path.iterdir())
+    result = undo.restore_checked(target, expected_hash=expected)
+    assert result.status == "conflict"
+    assert target.read_bytes() == b"reviewer"
+    assert set(tmp_path.iterdir()) == before
