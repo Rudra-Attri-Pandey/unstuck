@@ -70,3 +70,9 @@ Demonstrate local rate limiting with a monotonic token bucket and PoliteWaiter. 
 Worker: Codex
 
 Implement a standard-library MCP stdio adapter with session-scoped guard state. Exercise all four tools over subprocess pipes and with the official Python client SDK in CI.
+
+## 2026-12-11 - U-013
+
+Worker: Codex
+
+Added opt-in progress-aware loop decisions and deterministic traces for stalled work, productive repetition, and ambiguous writes. Existing guard calls keep their current behavior.

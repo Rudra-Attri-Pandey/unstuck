@@ -48,6 +48,40 @@ True
 
 ```
 
+### ProgressLoopAlarm
+
+Use `ProgressLoopAlarm` for one run when your tool adapter can report outcomes.
+Call `observe(tool, action_key, *, outcome="success", error_key=None, progressed=False)`
+after each tool call and act on the returned `LoopDecision` before making another.
+The decision exposes `action`, `reason`, `observations`, and `next_step`.
+Use stable action keys and error codes from your adapter. Avoid passing raw
+request or response text as identifiers.
+
+- Set `progressed=True` when a domain measure improves, such as the number of
+  failing tests dropping. Verified progress clears prior observations.
+- Use `outcome="pending"` for normal polling. Pending observations do not count
+  toward a loop. Apply your own polling deadline.
+- On an error, a stable `error_key` lets the detector recognize recurrence even
+  when arguments change. Two matching outcomes or a repeated two-action cycle
+  produce a halt recommendation.
+- If a write times out and may have succeeded, pass `outcome="unknown_write"`.
+  Pause and check the resulting state before deciding whether to retry.
+
+The detector evaluates observations. Your application owns tool execution,
+recovery, and deadlines. Existing `LoopAlarm` behavior remains available.
+
+```pycon
+>>> from unstuck import ProgressLoopAlarm
+>>> alarm = ProgressLoopAlarm()
+>>> alarm.observe("poll", "build", outcome="pending").action
+'continue'
+>>> alarm.observe("apply", "patch", outcome="error", error_key="conflict").action
+'continue'
+>>> alarm.observe("apply", "revised_patch", outcome="error", error_key="conflict").reason
+'repeated_outcome'
+
+```
+
 ## CheckpointManager
 
 `CheckpointManager(backup_dir=None)` defaults to a `.unstuck_backups` directory beside each target file. Call `checkpoint(path)` **before** editing. It returns the backup path for an existing file or `None` for an absent file. A new checkpoint replaces the previous snapshot for that path.
