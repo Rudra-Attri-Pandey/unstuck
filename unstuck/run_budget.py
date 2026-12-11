@@ -4,10 +4,20 @@ from __future__ import annotations
 
 import math
 import time
+from dataclasses import dataclass
 from threading import Lock
 from typing import Callable, Literal
 
 BudgetReason = Literal["time_budget", "call_budget"]
+
+
+@dataclass(frozen=True)
+class BudgetSnapshot:
+    """Describe the budget at a single point in the run."""
+
+    calls_used: int
+    calls_remaining: int | None
+    seconds_remaining: float | None
 
 
 class RunBudgetExceeded(RuntimeError):
@@ -44,6 +54,17 @@ class RunBudget:
         """Return the number of admitted attempts."""
         with self._lock:
             return self._calls
+
+    def snapshot(self) -> BudgetSnapshot:
+        """Capture remaining time and calls without reserving either."""
+        with self._lock:
+            calls = None
+            if self._max_calls is not None:
+                calls = self._max_calls - self._calls
+            seconds = None
+            if self._max_seconds is not None:
+                seconds = max(0.0, self._max_seconds - (self._clock() - self._start))
+            return BudgetSnapshot(self._calls, calls, seconds)
 
     def stop_reason(self, delay: float = 0.0) -> BudgetReason | None:
         """Check whether another call could start after the delay."""

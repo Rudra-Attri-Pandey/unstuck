@@ -1,7 +1,8 @@
 """Unstuck - agents that don't quit on you."""
 
 from .waiter import PoliteWaiter, RateLimitedError, RetryableError, RetryDecision, RetryPaused
-from .run_budget import RunBudget, RunBudgetExceeded
+from .run_budget import BudgetSnapshot, RunBudget, RunBudgetExceeded
+from .run_report import CheckResult, RunReport, RunTracker
 from .memory import Message, SmartMemory
 from .loop_alarm import LoopAlarm
 from .progress_loop import LoopDecision, ProgressLoopAlarm
@@ -15,6 +16,10 @@ __all__ = [
     "RetryPaused",
     "RunBudget",
     "RunBudgetExceeded",
+    "BudgetSnapshot",
+    "CheckResult",
+    "RunReport",
+    "RunTracker",
     "SmartMemory",
     "Message",
     "LoopAlarm",

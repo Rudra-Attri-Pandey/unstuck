@@ -82,3 +82,9 @@ Added opt-in progress-aware loop decisions and deterministic traces for stalled 
 Worker: Codex
 
 Added shared run budgets, explainable retry decisions, and an opt-in pause for operations that require reconciliation before replay. Covered sync and async admission, concurrent calls, and HTTP retry hints with offline tests.
+
+## 2026-12-11 - U-015
+
+Worker: Codex
+
+Added caller-defined completion checks and local JSON run reports. Tests cover failed checks, interruption, the last verified step, and budget snapshots.

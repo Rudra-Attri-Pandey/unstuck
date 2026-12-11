@@ -100,6 +100,13 @@ undo.file_hash("app/main.py")              # 16-char sha256 prefix, or "missing"
 `checkpoint()` on a nonexistent path records "absent", so `restore()` deletes a
 newly created file.
 
+### RunTracker
+
+Use `RunTracker(budget)` to record a verified resume point via
+`verify_step(name, check)`. Call `finish(checks)` with required boolean
+checks before reporting success, or `stop(reason)` after an interruption.
+See the [API reference](docs/API.md#verified-completion-and-run-reports).
+
 ## Recommended loop order
 
 1. `alarm.record_action(tool, args)` before every tool call; halt on `halt_*`.

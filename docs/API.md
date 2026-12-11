@@ -139,3 +139,37 @@ recovery, and deadlines. Existing `LoopAlarm` behavior remains available.
 (True, False)
 
 ```
+
+## Verified completion and run reports
+
+Create a `RunTracker(budget=None)` per run. Use `verify_step(name, check)`
+to advance the resume point only after a step passes its check. Use
+`finish(checks)` with a nonempty mapping of names to synchronous
+zero-argument checks. Every check runs, and the report is `completed`
+only if every check returns `True`. A `False` result is `failed`. An
+exception or other return value is `error`.
+
+Call `stop(reason)` when a loop alarm, budget, or external interruption
+ends the run before verification. Reports contain the reason, the last
+verified step, check verdicts when available, and a snapshot of the
+provided budget. Unlimited limits appear as `null` in JSON.
+`RunBudget.snapshot()` can also be used directly.
+
+Use short, non-sensitive identifiers for check names, step names, and
+stop reasons. The tracker records verdicts without collecting tool
+inputs, outputs, or exception details. `report.to_json()` returns text
+for the caller to display or save locally. A verified step identifies
+where to resume. Any state needed for recovery remains the caller's
+responsibility. Run checks through the budgeted tool interface if they
+should consume tool-call slots.
+
+```pycon
+>>> from unstuck import RunBudget, RunTracker
+>>> tracker = RunTracker(RunBudget(max_calls=3))
+>>> tracker.verify_step("draft_saved", lambda: True).status
+'passed'
+>>> report = tracker.finish({"tests_pass": lambda: False})
+>>> report.status, report.last_verified_step, report.budget.calls_remaining
+('unverified', 'draft_saved', 3)
+
+```
