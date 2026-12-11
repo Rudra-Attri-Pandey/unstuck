@@ -6,7 +6,7 @@ Import the four guards and their supporting types from `unstuck`. Each instance 
 
 `PoliteWaiter(max_retries=4, base_delay=1.0, max_delay=30.0, max_total_sleep=None)` accepts durations in seconds. Call `run(fn, *args, **kwargs)` for a synchronous callable or `await run_async(fn, *args, **kwargs)` on the waiter for an async callable. Both return the callable's result. Async waits yield to the event loop and support cancellation.
 
-`RetryableError` marks a transient failure. Its subclass `RateLimitedError(message="rate limited", retry_after=None)` accepts a numeric delay or numeric string. A valid hint takes precedence over exponential backoff with jitter. A finite, nonnegative `max_total_sleep` limits cumulative requested sleep for each call. If the next wait exceeds it, the current error propagates. `sleeps` records requested delays across calls.
+`RetryableError` marks a transient failure. Its subclass `RateLimitedError(message="rate limited", retry_after=None)` accepts a numeric delay, numeric string or HTTP-date. A valid hint takes precedence over exponential backoff with jitter. A finite, nonnegative `max_total_sleep` limits cumulative requested sleep for each call. If the next wait exceeds it, the current error propagates. `sleeps` records requested delays across calls.
 
 `ValueError`, `TypeError`, `KeyError` and `AttributeError` propagate immediately. Other ordinary exceptions can receive one retry within the attempt limit.
 
@@ -17,6 +17,43 @@ Import the four guards and their supporting types from `unstuck`. Each instance 
 'READY'
 
 ```
+
+## RunBudget and RetryDecision
+
+Create one `RunBudget(max_seconds=..., max_calls=...)` per run and share it
+across tools. The monotonic timer starts when the budget is created, and
+each admitted attempt, including a retry, counts once. Pass the same
+`budget` to each `PoliteWaiter`, or call `budget.claim_call()` before
+dispatching tools directly. `RunBudgetExceeded.reason` is `"time_budget"`
+or `"call_budget"`. A call must start before the deadline. Apply your own
+timeout or cancellation policy to calls already in flight.
+
+Use `PoliteWaiter(replay_safe=False)` for operations whose effects could
+be duplicated. Before replaying such a failure, reconcile the resulting
+state. The waiter raises `RetryPaused` with the original error as its
+cause. Use `replay_safe=True` when the operation is read-only or the
+provider guarantees idempotency. Omitting this option keeps the existing
+retry policy. When switching between tools with different replay
+properties, use separate waiter instances with a shared budget.
+
+`retry_decision(error, attempt, total_sleep=0.0)` previews a `RetryDecision`
+with an `action` of `"retry"`, `"stop"`, or `"pause"`, a `reason`, and an
+optional `delay`. Attempts are zero-based and the preview reserves no
+call slots. Use `run` or `run_async` to execute with this policy.
+
+```pycon
+>>> from unstuck import PoliteWaiter, RunBudget
+>>> budget = RunBudget(max_calls=2)
+>>> waiter = PoliteWaiter(budget=budget, replay_safe=True)
+>>> waiter.run(str.upper, "ready")
+'READY'
+>>> budget.calls_used
+1
+>>> PoliteWaiter(replay_safe=False).retry_decision(TimeoutError(), 0).action
+'pause'
+
+```
+
 
 ## SmartMemory and Message
 
