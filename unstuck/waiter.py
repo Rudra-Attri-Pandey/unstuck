@@ -34,7 +34,7 @@ _DO_NOT_RETRY = (ValueError, TypeError, KeyError, AttributeError)
 
 
 class PoliteWaiter:
-    """Wait smartly and retry. Stops 80% of 429-halts.
+    """Retry transient failures with backoff.
 
     Example:
         waiter = PoliteWaiter(max_retries=4)

@@ -88,8 +88,9 @@ See the [changelog](CHANGELOG.md) for version history.
 
 ## Roadmap
 
-- [ ] Async waiter + token-bucket queue
-- [ ] Embedding similarity for loop alarm
+- [x] Async waiter and token-bucket example
+- [x] [Progress-aware loop detection](docs/API.md#progressloopalarm)
+- [ ] Run budgets and explicit retry decisions
 - [ ] Git-native checkpoints
 - [ ] More examples from the community
 
