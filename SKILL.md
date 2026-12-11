@@ -76,6 +76,10 @@ prompt = mem.window()   # list[{"role", "content"}], system first
 Condenses old turns into a summary when over budget. `mem.summaries_made`
 counts folds. The system prompt is never dropped.
 
+Use `mem.pin("constraint", "format", "Answer in JSON.")` to preserve
+required context across compaction. A `RequiredContextOverflow` means
+the system prompt and pins alone exceed the estimated budget.
+
 ### LoopAlarm
 
 ```python

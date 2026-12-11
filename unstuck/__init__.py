@@ -3,7 +3,7 @@
 from .waiter import PoliteWaiter, RateLimitedError, RetryableError, RetryDecision, RetryPaused
 from .run_budget import BudgetSnapshot, RunBudget, RunBudgetExceeded
 from .run_report import CheckResult, RunReport, RunTracker
-from .memory import Message, SmartMemory
+from .memory import Message, RequiredContextOverflow, SmartMemory
 from .loop_alarm import LoopAlarm
 from .progress_loop import LoopDecision, ProgressLoopAlarm
 from .undo import CheckpointManager
@@ -21,6 +21,7 @@ __all__ = [
     "RunReport",
     "RunTracker",
     "SmartMemory",
+    "RequiredContextOverflow",
     "Message",
     "LoopAlarm",
     "ProgressLoopAlarm",

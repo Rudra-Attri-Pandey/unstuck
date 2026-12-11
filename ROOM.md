@@ -44,7 +44,7 @@ sittings.
 | U-013 | Detect stalled progress and validate against offline traces | Productive runs continue, loops stop, and ambiguous writes pause | M | done |
 | U-014 | Add run-wide budgets and explicit retry decisions | Shared bounds, HTTP retry hints, and unsafe replay tested | M | done |
 | U-015 | Verify completion and produce local run reports | Checks gate completion and reports show a resume point and remaining budget | M | done |
-| U-016 | Pin required task context through compaction | Goals, constraints, and facts survive, and required overflow is reported | M | claimed by Codex at 2026-12-11 14:43 UTC |
+| U-016 | Pin required task context through compaction | Goals, constraints, and facts survive, and required overflow is reported | M | done |
 
 ### Ideas without a shape yet
 
