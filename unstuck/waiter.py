@@ -66,7 +66,7 @@ def _retry_after_seconds(value: float | str | None) -> float | None:
             if date.tzinfo is None:
                 date = date.replace(tzinfo=timezone.utc)
             delay = date.timestamp() - time.time()
-        except (ValueError, OverflowError, OSError):
+        except (TypeError, ValueError, OverflowError, OSError):
             return None
     return max(0.0, delay) if math.isfinite(delay) else None
 
