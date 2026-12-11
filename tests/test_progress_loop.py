@@ -12,7 +12,7 @@ from unstuck import LoopAlarm, PoliteWaiter, ProgressLoopAlarm
     [
         ([("check", "same", "same_error")] * 5, "repeated_outcome", 2, 2),
         (
-            [("parse", word, "invalid_title") for word in ("red", "blue", "green", "gold")],
+            [("parse", char * 40, "invalid_title") for char in "abcd"],
             "repeated_outcome", None, 2,
         ),
         (
@@ -49,8 +49,12 @@ def test_productive_traces_finish(outcome):
     assert [baseline.record_action("check", {"target": "job"}) for _ in range(3)][-1].startswith("halt_")
 
     candidate = ProgressLoopAlarm()
-    for _ in range(4):
-        assert candidate.observe("check", "job", outcome=outcome, progressed=outcome == "error").action == "continue"
+    previous_failures = 5
+    for remaining_failures in (4, 3, 2, 1):
+        progressed = outcome == "error" and remaining_failures < previous_failures
+        decision = candidate.observe("check", "job", outcome=outcome, progressed=progressed)
+        assert decision.action == "continue"
+        previous_failures = remaining_failures
     completed = candidate.observe("check", "job", progressed=True)
     assert completed.reason == "progress"
 
